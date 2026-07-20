@@ -11,7 +11,7 @@ This action runs pronto.
 ## Example usage
 
 ```yaml
-uses: wtag/pronto-action@master
+uses: welldev-group/pronto-action@master
   with:
   github_token: ${{ secrets.GITHUB_TOKEN }}
 ```
