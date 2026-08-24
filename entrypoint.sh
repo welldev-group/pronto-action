@@ -10,7 +10,13 @@ curlGH() {
   curl --silent -H "Accept: application/vnd.github.groot-preview+json" -H "Authorization: token ${PRONTO_GITHUB_ACCESS_TOKEN}" ${@}
 }
 
-SHA=$(jq --raw-output .after "${GITHUB_EVENT_PATH}")
+ACTION=$(jq --raw-output .action "${GITHUB_EVENT_PATH}")
+if [ "${GITHUB_EVENT_NAME}" = "pull_request" ] && [ "${ACTION}" = "synchronize" ]; then
+  SHA=$(jq --raw-output .after "${GITHUB_EVENT_PATH}")
+else
+  SHA=$(jq --raw-output .pull_request.head.sha "${GITHUB_EVENT_PATH}")
+fi
+
 OWNER=$(jq --raw-output .repository.owner.login "${GITHUB_EVENT_PATH}")
 REPO=$(jq --raw-output .repository.name "${GITHUB_EVENT_PATH}")
 HEAD_COMMIT_PULLS_URL="https://api.github.com/repos/${OWNER}/${REPO}/commits/${SHA}/pulls"
