@@ -142,6 +142,7 @@ GEM
       scss_lint (~> 0.43, >= 0.43.0)
     public_suffix (7.0.5)
     racc (1.8.1)
+    rack (3.2.7)
     rails_best_practices (1.23.4)
       activesupport
       code_analyzer (~> 0.5.5)
@@ -178,6 +179,20 @@ GEM
     rubocop-ast (1.50.0)
       parser (>= 3.3.7.2)
       prism (~> 1.7)
+    rubocop-performance (1.27.0)
+      lint_roller (~> 1.1)
+      rubocop (>= 1.89.0, < 2.0)
+      rubocop-ast (>= 1.47.1, < 2.0)
+    rubocop-rails (2.37.0)
+      activesupport (>= 4.2.0)
+      lint_roller (~> 1.1)
+      rack (>= 1.1)
+      rubocop (>= 1.89.0, < 2.0)
+      rubocop-ast (>= 1.44.0, < 2.0)
+    rubocop-rails-omakase (1.1.0)
+      rubocop (>= 1.72)
+      rubocop-performance (>= 1.24)
+      rubocop-rails (>= 2.30)
     ruby-progressbar (1.13.0)
     rugged (1.9.6)
     sass (3.7.4)
@@ -225,7 +240,7 @@ DEPENDENCIES
   pronto-reek
   pronto-rubocop
   pronto-scss
-  rubocop (~> 1.50)
+  rubocop-rails-omakase
 
 BUNDLED WITH
    2.6.9
