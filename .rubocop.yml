@@ -1,3 +1,2 @@
-inherit_from:
-  - https://raw.githubusercontent.com/welldev-group/default-configs/master/rubocop-default-config-ruby3.2.yml
-
+inherit_gem:
+  rubocop-rails-omakase: rubocop.yml
