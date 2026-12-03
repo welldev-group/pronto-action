@@ -15,3 +15,12 @@ uses: welldev-group/pronto-action@master
   with:
   github_token: ${{ secrets.GITHUB_TOKEN }}
 ```
+
+### MonoRepo
+
+```yaml
+uses: wtag/pronto-action@master
+  with:
+  github_token: ${{ secrets.GITHUB_TOKEN }}
+  code_directory: ferryhub-core
+```
